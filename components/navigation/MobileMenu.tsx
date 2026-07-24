@@ -10,12 +10,15 @@ interface NavItem {
 
 interface MobileMenuProps {
   open: boolean;
-  items: NavItem[];
+  items: readonly NavItem[];
   activeSection: string;
+  eyebrow: string;
+  marketStatus: string;
+  openLabel: string;
   onSelect: () => void;
 }
 
-export function MobileMenu({ open, items, activeSection, onSelect }: MobileMenuProps) {
+export function MobileMenu({ open, items, activeSection, eyebrow, marketStatus, openLabel, onSelect }: MobileMenuProps) {
   const reducedMotion = useReducedMotionPreference();
 
   return (
@@ -29,7 +32,7 @@ export function MobileMenu({ open, items, activeSection, onSelect }: MobileMenuP
           exit={reducedMotion ? { opacity: 0 } : { opacity: 0, clipPath: "inset(0 0 100% 0)" }}
           transition={{ duration: 0.52, ease: [0.76, 0, 0.24, 1] }}
         >
-          <p className="mobile-menu__eyebrow">NAVIGATE THE MARKET</p>
+          <p className="mobile-menu__eyebrow">{eyebrow}</p>
           <ul>
             {items.map((item, index) => (
               <motion.li
@@ -50,8 +53,8 @@ export function MobileMenu({ open, items, activeSection, onSelect }: MobileMenuP
             ))}
           </ul>
           <div className="mobile-menu__footer">
-            <span>MARKET STATUS</span>
-            <b><i aria-hidden="true" /> OPEN</b>
+            <span>{marketStatus}</span>
+            <b><i aria-hidden="true" /> {openLabel}</b>
           </div>
         </motion.div>
       )}

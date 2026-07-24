@@ -4,13 +4,15 @@ import { motion } from "framer-motion";
 import type { Character } from "@/types";
 import { CinematicImage } from "@/components/ui/CinematicImage";
 import { useReducedMotionPreference } from "@/hooks/useReducedMotionPreference";
+import type { Dictionary } from "@/lib/i18n";
 
 interface CharacterPanelProps {
   character: Character;
   reversed: boolean;
+  labels: Pick<Dictionary["characters"], "characterLabel" | "portrayedBy" | "viewCursor">;
 }
 
-export function CharacterPanel({ character, reversed }: CharacterPanelProps) {
+export function CharacterPanel({ character, reversed, labels }: CharacterPanelProps) {
   const reducedMotion = useReducedMotionPreference();
 
   return (
@@ -22,7 +24,7 @@ export function CharacterPanel({ character, reversed }: CharacterPanelProps) {
       transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
       tabIndex={0}
     >
-      <div className="character-panel__image" data-cursor="VIEW">
+      <div className="character-panel__image" data-cursor={labels.viewCursor}>
         <CinematicImage
           src={character.image}
           alt={character.alt}
@@ -32,9 +34,9 @@ export function CharacterPanel({ character, reversed }: CharacterPanelProps) {
         <span className="character-panel__vertical" aria-hidden="true">{character.name}</span>
       </div>
       <div className="character-panel__copy">
-        <span className="character-panel__number">CHARACTER / {character.number}</span>
+        <span className="character-panel__number">{labels.characterLabel} / {character.number}</span>
         <h3>{character.name}</h3>
-        <p className="character-panel__actor">PORTRAYED BY <strong>{character.actor}</strong></p>
+        <p className="character-panel__actor">{labels.portrayedBy} <strong>{character.actor}</strong></p>
         <p className="character-panel__description">{character.description}</p>
         <div className="character-panel__line" aria-hidden="true"><span /></div>
       </div>

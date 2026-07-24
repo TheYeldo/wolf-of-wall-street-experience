@@ -8,8 +8,9 @@ import { FilmGrainOverlay } from "@/components/ui/FilmGrainOverlay";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { MarketTicker } from "@/components/hero/MarketTicker";
 import { useReducedMotionPreference } from "@/hooks/useReducedMotionPreference";
+import type { Dictionary } from "@/lib/i18n";
 
-export function HeroSection() {
+export function HeroSection({ copy, ticker }: { copy: Dictionary["hero"]; ticker: Dictionary["marketTicker"] }) {
   const reducedMotion = useReducedMotionPreference();
   const rawX = useMotionValue(0);
   const rawY = useMotionValue(0);
@@ -39,7 +40,7 @@ export function HeroSection() {
       <motion.div className="hero__image" style={reducedMotion ? undefined : { x: imageX, y: imageY }}>
         <CinematicImage
           src="/images/wolf-of-wall-street/jordan-belfort-hero.jpg"
-          alt="Leonardo DiCaprio as Jordan Belfort standing before the chaotic Stratton Oakmont office"
+          alt={copy.imageAlt}
           sizes="100vw"
           priority
           objectPosition="52% 38%"
@@ -51,7 +52,7 @@ export function HeroSection() {
 
       <div className="hero__market-open">
         <Circle size={9} fill="currentColor" aria-hidden="true" />
-        NYSE 09:30 · MARKET OPEN
+        {copy.marketOpen}
       </div>
 
       <div className="hero__content shell">
@@ -61,10 +62,10 @@ export function HeroSection() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 1.05, duration: 0.6 }}
         >
-          AN INTERACTIVE CINEMATIC EXPERIENCE
+          {copy.eyebrow}
         </motion.p>
         <h1 id="hero-title" className="hero__title">
-          {["THE WOLF", "OF WALL", "STREET"].map((line, index) => (
+          {copy.titleLines.map((line, index) => (
             <span className="hero__title-mask" key={line}>
               <motion.span
                 initial={reducedMotion ? false : { y: "110%" }}
@@ -83,20 +84,20 @@ export function HeroSection() {
           transition={{ delay: 1.3, duration: 0.75 }}
         >
           <p>
-            A market built on desire. An empire powered by persuasion. A closing bell no one can outrun.
+            {copy.description}
           </p>
           <div className="hero__actions">
-            <MagneticButton href="#story" cursorLabel="ENTER">ENTER WALL STREET</MagneticButton>
-            <MagneticButton href="#rise" variant="outline">EXPLORE THE STORY</MagneticButton>
+            <MagneticButton href="#story" cursorLabel={copy.primaryCursor}>{copy.primaryAction}</MagneticButton>
+            <MagneticButton href="#rise" variant="outline">{copy.secondaryAction}</MagneticButton>
           </div>
         </motion.div>
       </div>
 
-      <a className="hero__scroll" href="#story" aria-label="Scroll to the story">
-        <span>SCROLL TO TRADE</span>
+      <a className="hero__scroll" href="#story" aria-label={copy.scrollLabel}>
+        <span>{copy.scrollText}</span>
         <ArrowDown size={16} aria-hidden="true" />
       </a>
-      <div className="hero__ticker"><MarketTicker /></div>
+      <div className="hero__ticker"><MarketTicker copy={ticker} /></div>
     </section>
   );
 }

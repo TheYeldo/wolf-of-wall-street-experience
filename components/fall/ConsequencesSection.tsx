@@ -6,10 +6,11 @@ import { CinematicImage } from "@/components/ui/CinematicImage";
 import { FilmGrainOverlay } from "@/components/ui/FilmGrainOverlay";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { useReducedMotionPreference } from "@/hooks/useReducedMotionPreference";
+import type { Dictionary } from "@/lib/i18n";
 
 const crashPath = "M0 18 L55 30 L105 22 L158 52 L210 46 L262 82 L314 68 L366 116 L420 104 L474 156 L530 148 L590 188";
 
-export function ConsequencesSection() {
+export function ConsequencesSection({ copy }: { copy: Dictionary["fall"] }) {
   const reducedMotion = useReducedMotionPreference();
 
   return (
@@ -17,22 +18,20 @@ export function ConsequencesSection() {
       <div className="fall-section__broken-grid" aria-hidden="true" />
       <FilmGrainOverlay stronger />
       <div className="fall-section__negative-ticker" aria-hidden="true">
-        STRN -18.42% &nbsp; OAK -31.09% &nbsp; BLFR HALTED &nbsp; YCHT SEIZED &nbsp; MARKET PRESSURE: CRITICAL
+        {copy.ticker}
       </div>
       <div className="shell fall-section__heading">
-        <SectionLabel chapter="008" tone="danger">THE CORRECTION</SectionLabel>
-        <h2 id="fall-title">EVERY EMPIRE HAS<br />A <em>CLOSING BELL.</em></h2>
-        <p>
-          When ambition can no longer price its own consequences, the market corrects everything at once.
-        </p>
+        <SectionLabel chapter="008" tone="danger">{copy.label}</SectionLabel>
+        <h2 id="fall-title">{copy.title}<br />{copy.titleRest} <em>{copy.titleEmphasis}</em></h2>
+        <p>{copy.intro}</p>
       </div>
 
       <div className="shell fall-section__chart">
         <div className="fall-chart__meta">
-          <span>STRATTON COMPOSITE / SIX-YEAR VIEW</span>
+          <span>{copy.chartMeta}</span>
           <strong><ArrowDownRight size={24} aria-hidden="true" /> -98.74%</strong>
         </div>
-        <svg viewBox="0 0 590 205" role="img" aria-label="Animated fictional market line falling sharply from left to right">
+        <svg viewBox="0 0 590 205" role="img" aria-label={copy.chartLabel}>
           {[35, 75, 115, 155, 195].map((y) => <line key={y} x1="0" y1={y} x2="590" y2={y} />)}
           <motion.path
             d={crashPath}
@@ -49,39 +48,27 @@ export function ConsequencesSection() {
       </div>
 
       <div className="shell fall-section__stories">
-        <motion.article
-          initial={reducedMotion ? false : { opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-        >
-          <div className="fall-story__image">
-            <CinematicImage
-              src="/images/wolf-of-wall-street/fbi-investigation.jpg"
-              alt="FBI agent Patrick Denham applying pressure during the investigation"
-              sizes="(max-width: 767px) 92vw, 53vw"
-              objectPosition="62% 35%"
-            />
-          </div>
-          <div className="fall-story__copy"><span>01 / PRESSURE</span><h3>THE NUMBERS START TALKING.</h3><p>The noise fades. Paper trails remain.</p></div>
-        </motion.article>
-        <motion.article
-          initial={reducedMotion ? false : { opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ delay: 0.1 }}
-        >
-          <div className="fall-story__image">
-            <CinematicImage
-              src="/images/wolf-of-wall-street/jordan-collapse.jpg"
-              alt="Jordan Belfort being taken into custody in The Wolf of Wall Street"
-              sizes="(max-width: 767px) 92vw, 42vw"
-              objectPosition="44% 38%"
-            />
-          </div>
-          <div className="fall-story__copy"><span>02 / CONSEQUENCE</span><h3>THE EXIT IS NOT A SALE.</h3><p>At the end of the line, persuasion meets a fact it cannot move.</p></div>
-        </motion.article>
+        {copy.stories.map((story, index) => (
+          <motion.article
+            key={story.meta}
+            initial={reducedMotion ? false : { opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={index ? { delay: 0.1 } : undefined}
+          >
+            <div className="fall-story__image">
+              <CinematicImage
+                src={story.image}
+                alt={story.alt}
+                sizes={story.sizes}
+                objectPosition={story.position}
+              />
+            </div>
+            <div className="fall-story__copy"><span>{story.meta}</span><h3>{story.title}</h3><p>{story.body}</p></div>
+          </motion.article>
+        ))}
       </div>
-      <div className="fall-section__warning"><AlertTriangle size={14} aria-hidden="true" /> FICTIONAL MARKET VISUALIZATION · NOT FINANCIAL ADVICE</div>
+      <div className="fall-section__warning"><AlertTriangle size={14} aria-hidden="true" /> {copy.warning}</div>
     </section>
   );
 }

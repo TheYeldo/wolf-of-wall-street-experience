@@ -8,11 +8,11 @@ import { useReducedMotionPreference } from "@/hooks/useReducedMotionPreference";
 const linePath = pointsToPath(marketPoints);
 const areaPath = `${linePath} L550 190 L0 190 Z`;
 
-export function AnimatedChart() {
+export function AnimatedChart({ ariaLabel }: { ariaLabel: string }) {
   const reducedMotion = useReducedMotionPreference();
 
   return (
-    <svg className="animated-chart" viewBox="0 0 550 200" role="img" aria-label="Animated fictional market line rising from left to right">
+    <svg className="animated-chart" viewBox="0 0 550 200" role="img" aria-label={ariaLabel}>
       <defs>
         <linearGradient id="chart-area" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor="#79b778" stopOpacity="0.35" />

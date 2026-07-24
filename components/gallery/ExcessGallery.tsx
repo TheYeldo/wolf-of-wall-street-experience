@@ -1,11 +1,11 @@
 "use client";
 
 import { useLayoutEffect, useRef } from "react";
-import { gallery } from "@/data/gallery";
 import { CinematicImage } from "@/components/ui/CinematicImage";
 import { SectionLabel } from "@/components/ui/SectionLabel";
+import type { Dictionary } from "@/lib/i18n";
 
-export function ExcessGallery() {
+export function ExcessGallery({ copy }: { copy: Dictionary["gallery"] }) {
   const sectionRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
 
@@ -54,13 +54,13 @@ export function ExcessGallery() {
   return (
     <section id="excess" ref={sectionRef} className="excess-gallery" aria-labelledby="excess-title">
       <div className="excess-gallery__header shell">
-        <SectionLabel chapter="006">LUXURY / EXCESS</SectionLabel>
-        <h2 id="excess-title">THE PRICE OF<br /><em>MORE.</em></h2>
-        <p>DRAG THE GAZE. SCROLL THE ARCHIVE.</p>
+        <SectionLabel chapter="006">{copy.label}</SectionLabel>
+        <h2 id="excess-title">{copy.title}<br /><em>{copy.titleEmphasis}</em></h2>
+        <p>{copy.intro}</p>
       </div>
       <div ref={trackRef} className="excess-gallery__track">
-        {gallery.map((item, index) => (
-          <article className={`gallery-frame gallery-frame--${(index % 3) + 1}`} key={item.title} data-cursor="VIEW">
+        {copy.items.map((item, index) => (
+          <article className={`gallery-frame gallery-frame--${(index % 3) + 1}`} key={item.title} data-cursor={copy.viewCursor}>
             <div className="gallery-frame__image">
               <CinematicImage
                 src={item.image}
