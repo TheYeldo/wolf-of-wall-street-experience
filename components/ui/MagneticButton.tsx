@@ -1,8 +1,9 @@
 "use client";
 
 import { ArrowUpRight } from "lucide-react";
-import { motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
+import { motion, useMotionValue, useSpring } from "framer-motion";
 import type { MouseEvent } from "react";
+import { useReducedMotionPreference } from "@/hooks/useReducedMotionPreference";
 
 interface MagneticButtonProps {
   href: string;
@@ -19,7 +20,7 @@ export function MagneticButton({
   external = false,
   cursorLabel,
 }: MagneticButtonProps) {
-  const reducedMotion = useReducedMotion();
+  const reducedMotion = useReducedMotionPreference();
   const x = useMotionValue(0);
   const y = useMotionValue(0);
   const springX = useSpring(x, { stiffness: 240, damping: 18 });

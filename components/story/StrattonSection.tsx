@@ -1,10 +1,11 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { Phone, Radio, Zap } from "lucide-react";
 import { CinematicImage } from "@/components/ui/CinematicImage";
 import { MarketTicker } from "@/components/hero/MarketTicker";
 import { SectionLabel } from "@/components/ui/SectionLabel";
+import { useReducedMotionPreference } from "@/hooks/useReducedMotionPreference";
 
 const callLines = [
   ["LINE 014", "CONNECTED", "+$18,400"],
@@ -14,7 +15,7 @@ const callLines = [
 ] as const;
 
 export function StrattonSection() {
-  const reducedMotion = useReducedMotion();
+  const reducedMotion = useReducedMotionPreference();
 
   return (
     <section id="stratton" className="stratton-section" aria-labelledby="stratton-title">

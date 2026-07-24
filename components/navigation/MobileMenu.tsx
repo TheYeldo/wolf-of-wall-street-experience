@@ -1,6 +1,7 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { useReducedMotionPreference } from "@/hooks/useReducedMotionPreference";
 
 interface NavItem {
   label: string;
@@ -15,7 +16,7 @@ interface MobileMenuProps {
 }
 
 export function MobileMenu({ open, items, activeSection, onSelect }: MobileMenuProps) {
-  const reducedMotion = useReducedMotion();
+  const reducedMotion = useReducedMotionPreference();
 
   return (
     <AnimatePresence>

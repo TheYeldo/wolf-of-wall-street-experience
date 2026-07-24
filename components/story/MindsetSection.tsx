@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { useReducedMotionPreference } from "@/hooks/useReducedMotionPreference";
 
 const lines = [
   ["AMBITION", "DOES NOT KNOW WHEN TO STOP."],
@@ -10,7 +11,7 @@ const lines = [
 ] as const;
 
 export function MindsetSection() {
-  const reducedMotion = useReducedMotion();
+  const reducedMotion = useReducedMotionPreference();
 
   return (
     <section className="mindset-section" aria-label="Ambition and consequence intermission">

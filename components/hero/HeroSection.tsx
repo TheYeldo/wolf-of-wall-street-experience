@@ -1,15 +1,16 @@
 "use client";
 
 import { ArrowDown, Circle } from "lucide-react";
-import { motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
+import { motion, useMotionValue, useSpring } from "framer-motion";
 import type { PointerEvent } from "react";
 import { CinematicImage } from "@/components/ui/CinematicImage";
 import { FilmGrainOverlay } from "@/components/ui/FilmGrainOverlay";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { MarketTicker } from "@/components/hero/MarketTicker";
+import { useReducedMotionPreference } from "@/hooks/useReducedMotionPreference";
 
 export function HeroSection() {
-  const reducedMotion = useReducedMotion();
+  const reducedMotion = useReducedMotionPreference();
   const rawX = useMotionValue(0);
   const rawY = useMotionValue(0);
   const imageX = useSpring(rawX, { stiffness: 55, damping: 24 });

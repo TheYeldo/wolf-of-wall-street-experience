@@ -1,21 +1,26 @@
 "use client";
 
-import { animate, motion, useInView, useMotionValue, useMotionValueEvent, useReducedMotion } from "framer-motion";
+import { animate, motion, useInView, useMotionValue, useMotionValueEvent } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { statistics } from "@/data/statistics";
 import { SectionLabel } from "@/components/ui/SectionLabel";
+import { useReducedMotionPreference } from "@/hooks/useReducedMotionPreference";
 
 function RollingNumber({ value, suffix }: { value: number; suffix: string }) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.6 });
-  const reducedMotion = useReducedMotion();
-  const motionValue = useMotionValue(reducedMotion ? value : 0);
-  const [display, setDisplay] = useState(reducedMotion ? value : 0);
+  const reducedMotion = useReducedMotionPreference();
+  const motionValue = useMotionValue(0);
+  const [display, setDisplay] = useState(0);
 
   useMotionValueEvent(motionValue, "change", (latest) => setDisplay(Math.round(latest)));
 
   useEffect(() => {
-    if (!inView || reducedMotion) return;
+    if (reducedMotion) {
+      motionValue.set(value);
+      return;
+    }
+    if (!inView) return;
     const controls = animate(motionValue, value, { duration: 1.4, ease: [0.22, 1, 0.36, 1] });
     return () => controls.stop();
   }, [inView, motionValue, reducedMotion, value]);

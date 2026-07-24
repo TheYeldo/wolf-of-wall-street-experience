@@ -1,8 +1,9 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import type { Character } from "@/types";
 import { CinematicImage } from "@/components/ui/CinematicImage";
+import { useReducedMotionPreference } from "@/hooks/useReducedMotionPreference";
 
 interface CharacterPanelProps {
   character: Character;
@@ -10,7 +11,7 @@ interface CharacterPanelProps {
 }
 
 export function CharacterPanel({ character, reversed }: CharacterPanelProps) {
-  const reducedMotion = useReducedMotion();
+  const reducedMotion = useReducedMotionPreference();
 
   return (
     <motion.article

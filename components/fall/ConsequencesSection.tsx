@@ -1,15 +1,16 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { AlertTriangle, ArrowDownRight } from "lucide-react";
 import { CinematicImage } from "@/components/ui/CinematicImage";
 import { FilmGrainOverlay } from "@/components/ui/FilmGrainOverlay";
 import { SectionLabel } from "@/components/ui/SectionLabel";
+import { useReducedMotionPreference } from "@/hooks/useReducedMotionPreference";
 
 const crashPath = "M0 18 L55 30 L105 22 L158 52 L210 46 L262 82 L314 68 L366 116 L420 104 L474 156 L530 148 L590 188";
 
 export function ConsequencesSection() {
-  const reducedMotion = useReducedMotion();
+  const reducedMotion = useReducedMotionPreference();
 
   return (
     <section id="fall" className="fall-section" aria-labelledby="fall-title">

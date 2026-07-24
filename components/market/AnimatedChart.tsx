@@ -1,14 +1,15 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { marketPoints } from "@/data/market-data";
 import { pointsToPath } from "@/lib/utils";
+import { useReducedMotionPreference } from "@/hooks/useReducedMotionPreference";
 
 const linePath = pointsToPath(marketPoints);
 const areaPath = `${linePath} L550 190 L0 190 Z`;
 
 export function AnimatedChart() {
-  const reducedMotion = useReducedMotion();
+  const reducedMotion = useReducedMotionPreference();
 
   return (
     <svg className="animated-chart" viewBox="0 0 550 200" role="img" aria-label="Animated fictional market line rising from left to right">

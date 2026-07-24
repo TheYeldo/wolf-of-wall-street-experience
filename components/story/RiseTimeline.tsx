@@ -1,15 +1,16 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { timeline } from "@/data/timeline";
 import { CinematicImage } from "@/components/ui/CinematicImage";
 import { SectionLabel } from "@/components/ui/SectionLabel";
+import { useReducedMotionPreference } from "@/hooks/useReducedMotionPreference";
 
 export function RiseTimeline() {
   const [activeIndex, setActiveIndex] = useState(0);
   const chapterRefs = useRef<Array<HTMLElement | null>>([]);
-  const reducedMotion = useReducedMotion();
+  const reducedMotion = useReducedMotionPreference();
 
   useEffect(() => {
     const nodes = chapterRefs.current.filter((node): node is HTMLElement => Boolean(node));

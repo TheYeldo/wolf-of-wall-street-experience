@@ -1,8 +1,9 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { VolumeX } from "lucide-react";
 import { useEffect, useState } from "react";
+import { useReducedMotionPreference } from "@/hooks/useReducedMotionPreference";
 
 const openingValues = ["184.72", "186.04", "191.88", "188.22", "204.16", "218.40"];
 
@@ -10,7 +11,7 @@ export function Preloader() {
   const [progress, setProgress] = useState(0);
   const [dismissed, setDismissed] = useState(false);
   const [valueIndex, setValueIndex] = useState(0);
-  const reducedMotion = useReducedMotion();
+  const reducedMotion = useReducedMotionPreference();
 
   useEffect(() => {
     if (reducedMotion) {
