@@ -1,36 +1,114 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# The Wolf of Wall Street — Interactive Movie Experience
 
-## Getting Started
+![The Wolf of Wall Street interactive cinematic experience](./app/opengraph-image.jpg)
 
-First, run the development server:
+An unofficial, fan-made cinematic web experience inspired by Martin Scorsese’s *The Wolf of Wall Street*. The site combines editorial storytelling, market-terminal language, real promotional film imagery, and carefully controlled motion to explore ambition, luxury, power, chaos, collapse, and consequence.
+
+**Live site:** [wolf-of-wall-street-experience.vercel.app](https://wolf-of-wall-street-experience.vercel.app)
+
+**Source:** [github.com/TheYeldo/wolf-of-wall-street-experience](https://github.com/TheYeldo/wolf-of-wall-street-experience)
+
+## Highlights
+
+- Short market-opening preloader with live percentage and fictional ticker values
+- Floating active-section navigation and accessible animated mobile menu
+- Full-bleed cinematic hero featuring Leonardo DiCaprio as Jordan Belfort
+- Premium editorial film introduction and accurate film ledger
+- Five-stage sticky rise narrative with responsive mobile fallback
+- High-energy Stratton Oakmont sales-board interface
+- Animated presentation statistics with explicit fictional-data labeling
+- Fictional trading terminal with an animated SVG chart, candles, watchlist, and feed
+- GSAP ScrollTrigger horizontal gallery on desktop and a vertical touch layout on mobile
+- Editorial character profiles for Jordan, Donnie, Naomi, Mark Hanna, and Patrick Denham
+- A desaturated collapse chapter with a falling market chart
+- Custom image-error treatment, scroll progress, film grain, and desktop cursor follower
+- Full `prefers-reduced-motion` fallback, including removal of pinned horizontal scrolling
+- File-based Open Graph artwork, custom W$ favicon, sitemap, robots metadata, and canonical metadata
+
+## Technology
+
+- Next.js 16.2 (App Router, Turbopack)
+- React 19.2
+- TypeScript 5
+- Tailwind CSS 4
+- Framer Motion 12
+- GSAP 3 with ScrollTrigger
+- Lucide React
+- Next.js Image and `next/font`
+- ESLint 9
+- Vercel
+
+## Local development
+
+Requirements: Node.js 20.9 or newer and npm.
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Validation and production
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run lint
+npm run typecheck
+npm run build
+npm start
+```
 
-## Learn More
+## Project structure
 
-To learn more about Next.js, take a look at the following resources:
+```text
+app/                         App Router entry, metadata, global visual system
+components/
+  characters/                Editorial cast showcase
+  fall/                      Collapse and consequence chapter
+  film/                      Film-information ledger
+  final/                     Closing cinematic frame
+  footer/                    Credits and fan-project disclaimer
+  gallery/                   GSAP desktop gallery + mobile fallback
+  hero/                      Hero and fictional market ticker
+  market/                    Statistics, chart, and terminal
+  navigation/                Floating navigation and mobile menu
+  story/                     Introduction, rise, Stratton, mindset intermission
+  ui/                        Grain, image fallback, reveal, cursor, preloader
+data/                        Typed editorial and fictional market data
+lib/                         Small shared utilities
+public/images/
+  wolf-of-wall-street/       Optimized local promotional stills and poster
+types/                       Shared TypeScript interfaces
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Film imagery
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The project includes 23 optimized local promotional images and stills. They are stored in [`public/images/wolf-of-wall-street`](./public/images/wolf-of-wall-street) so the production experience never depends on fragile image hotlinks.
 
-## Deploy on Vercel
+Every filename, scene, source page, direct source asset, and usage location is documented in [`IMAGE_SOURCES.md`](./IMAGE_SOURCES.md). All stills were sourced from the public TMDB gallery for the film and locally optimized as progressive JPEGs. Next.js serves responsive AVIF/WebP derivatives at runtime.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Deployment
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The application is deployed as a statically prerendered Next.js App Router site on Vercel. No runtime environment variables, external APIs, credentials, or paid services are required.
+
+## Accessibility and performance
+
+- Semantic landmark and heading structure
+- Keyboard-accessible navigation and controls
+- Visible focus treatment and skip link
+- Descriptive alternative text for film imagery
+- No autoplaying audio
+- Reduced-motion alternatives for parallax, infinite animation, and GSAP pinning
+- Responsive verification from 320 px through 1920 px without page overflow
+- Lazy loading for below-the-fold images and dynamically split heavy interactive sections
+- GSAP context cleanup and static local data
+
+## Credits
+
+Design and development by [TheYeldo](https://github.com/TheYeldo).
+
+Film directed by Martin Scorsese, screenplay by Terence Winter, based on the memoir by Jordan Belfort. The project uses original editorial copy and fictional market presentation data.
+
+## Disclaimer
+
+Unofficial fan-made project created for personal, educational, and portfolio purposes. All film imagery, characters, names, and related materials belong to their respective copyright holders. This project is not affiliated with Paramount Pictures, Red Granite Pictures, the filmmakers, or the actors.

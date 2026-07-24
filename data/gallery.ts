@@ -1,0 +1,68 @@
+import type { GalleryItem } from "@/types";
+
+export const gallery: GalleryItem[] = [
+  {
+    number: "01 / 08",
+    title: "THE ARRIVAL",
+    subtitle: "A MACHINE BUILT FOR ESCAPE",
+    image: "/images/wolf-of-wall-street/luxury-car.jpg",
+    alt: "White Lamborghini from The Wolf of Wall Street",
+    position: "50% 58%",
+  },
+  {
+    number: "02 / 08",
+    title: "PRIVATE WATER",
+    subtitle: "THE HORIZON BECOMES AN ASSET",
+    image: "/images/wolf-of-wall-street/luxury-yacht.jpg",
+    alt: "Jordan Belfort relaxing on a luxury yacht",
+    position: "50% 42%",
+  },
+  {
+    number: "03 / 08",
+    title: "AFTER HOURS",
+    subtitle: "THE OFFICE REFUSES TO CLOSE",
+    image: "/images/wolf-of-wall-street/wall-street-party.jpg",
+    alt: "Stratton Oakmont pool party scene from The Wolf of Wall Street",
+    position: "50% 48%",
+  },
+  {
+    number: "04 / 08",
+    title: "THE PARTNERS",
+    subtitle: "LOYALTY AT FULL VOLUME",
+    image: "/images/wolf-of-wall-street/jordan-and-donnie.jpg",
+    alt: "Leonardo DiCaprio and Jonah Hill as Jordan Belfort and Donnie Azoff",
+    position: "56% 36%",
+  },
+  {
+    number: "05 / 08",
+    title: "BLUE CHIP",
+    subtitle: "LUXURY IS ITS OWN LANGUAGE",
+    image: "/images/wolf-of-wall-street/jordan-naomi-dinner.jpg",
+    alt: "Jordan Belfort and Naomi Lapaglia dining together",
+    position: "50% 32%",
+  },
+  {
+    number: "06 / 08",
+    title: "LIQUID ASSETS",
+    subtitle: "CASH MAKES A CONVINCING PROP",
+    image: "/images/wolf-of-wall-street/jordan-money.jpg",
+    alt: "Jordan Belfort holding a banknote in his office",
+    position: "50% 45%",
+  },
+  {
+    number: "07 / 08",
+    title: "THE FLOOR",
+    subtitle: "CONTROLLED CHAOS, UNLIMITED APPETITE",
+    image: "/images/wolf-of-wall-street/office-chaos.jpg",
+    alt: "Chaotic celebration on the Stratton Oakmont trading floor",
+    position: "50% 50%",
+  },
+  {
+    number: "08 / 08",
+    title: "THE DUCHESS",
+    subtitle: "COMPOSURE INSIDE THE STORM",
+    image: "/images/wolf-of-wall-street/naomi-party.jpg",
+    alt: "Margot Robbie as Naomi Lapaglia at a party",
+    position: "45% 30%",
+  },
+];
