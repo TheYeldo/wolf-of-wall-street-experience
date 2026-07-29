@@ -11,6 +11,8 @@ An unofficial, fan-made cinematic web experience inspired by Martin Scorsese’s
 ## Highlights
 
 - Short market-opening preloader with live percentage and fictional ticker values
+- Complete English and Russian localization with `/en` and `/ru` routes, localized metadata, and a language switcher
+- Browser-language detection on the root URL with English as the fallback locale
 - Floating active-section navigation and accessible animated mobile menu
 - Full-bleed cinematic hero featuring Leonardo DiCaprio as Jordan Belfort
 - Premium editorial film introduction and accurate film ledger
@@ -89,7 +91,7 @@ Every filename, scene, source page, direct source asset, and usage location is d
 
 ## Deployment
 
-The application is deployed as a statically prerendered Next.js App Router site on Vercel. No runtime environment variables, external APIs, credentials, or paid services are required.
+The application is deployed as a statically prerendered Next.js App Router site on Vercel. English and Russian pages are generated at build time, while the root URL redirects visitors according to their browser language. No runtime environment variables, external APIs, credentials, or paid services are required.
 
 ## Accessibility and performance
 

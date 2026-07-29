@@ -2,24 +2,18 @@
 
 import { motion } from "framer-motion";
 import { useReducedMotionPreference } from "@/hooks/useReducedMotionPreference";
+import type { Dictionary } from "@/lib/i18n";
 
-const lines = [
-  ["AMBITION", "DOES NOT KNOW WHEN TO STOP."],
-  ["EVERY SALE", "BUILDS THE EMPIRE."],
-  ["THE HIGHER", "THE NUMBER, THE HARDER THE FALL."],
-  ["POWER", "MOVES FAST. CONSEQUENCES MOVE FASTER."],
-] as const;
-
-export function MindsetSection() {
+export function MindsetSection({ copy }: { copy: Dictionary["mindset"] }) {
   const reducedMotion = useReducedMotionPreference();
 
   return (
-    <section className="mindset-section" aria-label="Ambition and consequence intermission">
+    <section className="mindset-section" aria-label={copy.ariaLabel}>
       <div className="mindset-section__ticker" aria-hidden="true">
-        AMBITION / PERSUASION / APPETITE / GREED / VELOCITY / CONSEQUENCE / AMBITION / PERSUASION / APPETITE
+        {copy.ticker}
       </div>
       <div className="shell mindset-section__lines">
-        {lines.map(([lead, rest], index) => (
+        {copy.lines.map(([lead, rest], index) => (
           <motion.p
             key={lead}
             initial={reducedMotion ? false : { x: index % 2 ? 34 : -34 }}

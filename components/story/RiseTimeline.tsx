@@ -2,12 +2,12 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
-import { timeline } from "@/data/timeline";
 import { CinematicImage } from "@/components/ui/CinematicImage";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { useReducedMotionPreference } from "@/hooks/useReducedMotionPreference";
+import type { Dictionary } from "@/lib/i18n";
 
-export function RiseTimeline() {
+export function RiseTimeline({ copy }: { copy: Dictionary["rise"] }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const chapterRefs = useRef<Array<HTMLElement | null>>([]);
   const reducedMotion = useReducedMotionPreference();
@@ -28,19 +28,19 @@ export function RiseTimeline() {
     return () => observer.disconnect();
   }, []);
 
-  const active = timeline[activeIndex];
+  const active = copy.chapters[activeIndex];
 
   return (
     <section id="rise" className="rise-section" aria-labelledby="rise-title">
       <div className="shell rise-section__heading">
-        <SectionLabel chapter="002">THE ASCENT</SectionLabel>
-        <h2 id="rise-title">FIVE MOVES.<br /><em>ONE EMPIRE.</em></h2>
-        <p>Scroll the ledger. Every chapter raises the number—and the cost of keeping it there.</p>
+        <SectionLabel chapter="002">{copy.label}</SectionLabel>
+        <h2 id="rise-title">{copy.title}<br /><em>{copy.titleEmphasis}</em></h2>
+        <p>{copy.intro}</p>
       </div>
 
       <div className="shell rise-timeline">
         <div className="rise-timeline__visual">
-          <div className="rise-timeline__image" data-cursor="VIEW">
+          <div className="rise-timeline__image" data-cursor={copy.viewCursor}>
             <AnimatePresence mode="wait">
               <motion.div
                 className="rise-timeline__image-frame"
@@ -66,17 +66,17 @@ export function RiseTimeline() {
           <div
             className="rise-timeline__progress"
             role="progressbar"
-            aria-label="Rise timeline progress"
+            aria-label={copy.progressLabel}
             aria-valuemin={1}
-            aria-valuemax={timeline.length}
+            aria-valuemax={copy.chapters.length}
             aria-valuenow={activeIndex + 1}
           >
-            <span style={{ transform: `scaleX(${(activeIndex + 1) / timeline.length})` }} />
+            <span style={{ transform: `scaleX(${(activeIndex + 1) / copy.chapters.length})` }} />
           </div>
         </div>
 
         <div className="rise-timeline__chapters">
-          {timeline.map((chapter, index) => (
+          {copy.chapters.map((chapter, index) => (
             <article
               key={chapter.id}
               ref={(node) => { chapterRefs.current[index] = node; }}
@@ -97,7 +97,7 @@ export function RiseTimeline() {
               </div>
               <h3>{chapter.title}</h3>
               <p>{chapter.description}</p>
-              <div className="rise-chapter__market"><span>STAGE PERFORMANCE</span><b>{chapter.market}%</b></div>
+              <div className="rise-chapter__market"><span>{copy.performance}</span><b>{chapter.market}%</b></div>
             </article>
           ))}
         </div>

@@ -1,12 +1,13 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import type { Dictionary } from "@/lib/i18n";
 
 const MarketTerminal = dynamic(
   () => import("@/components/market/MarketTerminal").then((module) => module.MarketTerminal),
-  { loading: () => <div className="terminal-loading" role="status" aria-label="Loading fictional market terminal" /> },
+  { loading: () => <div className="terminal-loading" aria-hidden="true" /> },
 );
 
-export function LazyMarketTerminal() {
-  return <MarketTerminal />;
+export function LazyMarketTerminal({ copy, ticker }: { copy: Dictionary["terminal"]; ticker: Dictionary["marketTicker"] }) {
+  return <MarketTerminal copy={copy} ticker={ticker} />;
 }

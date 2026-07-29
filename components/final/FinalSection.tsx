@@ -2,14 +2,15 @@ import { BellRing } from "lucide-react";
 import { CinematicImage } from "@/components/ui/CinematicImage";
 import { FilmGrainOverlay } from "@/components/ui/FilmGrainOverlay";
 import { MagneticButton } from "@/components/ui/MagneticButton";
+import type { Dictionary } from "@/lib/i18n";
 
-export function FinalSection() {
+export function FinalSection({ copy }: { copy: Dictionary["final"] }) {
   return (
     <section className="final-section" aria-labelledby="final-title">
       <div className="final-section__image">
         <CinematicImage
           src="/images/wolf-of-wall-street/final-scene.jpg"
-          alt="Leonardo DiCaprio as Jordan Belfort facing the consequences of his rise"
+          alt={copy.imageAlt}
           sizes="100vw"
           objectPosition="50% 28%"
         />
@@ -20,17 +21,17 @@ export function FinalSection() {
         <span>184.72</span><span>000.00</span><span>-98.74%</span>
       </div>
       <div className="shell final-section__content">
-        <div className="final-section__bell"><BellRing size={17} aria-hidden="true" /> MARKET CLOSED · 16:00 EST</div>
-        <h2 id="final-title">THE MARKET CLOSES.<br /><em>THE STORY REMAINS.</em></h2>
-        <p>Numbers fade. Consequences keep their value.</p>
+        <div className="final-section__bell"><BellRing size={17} aria-hidden="true" /> {copy.closed}</div>
+        <h2 id="final-title">{copy.title}<br /><em>{copy.titleEmphasis}</em></h2>
+        <p>{copy.body}</p>
         <div className="final-section__actions">
-          <MagneticButton href="#top" variant="light">RETURN TO THE TOP</MagneticButton>
+          <MagneticButton href="#top" variant="light">{copy.backToTop}</MagneticButton>
           <MagneticButton
             href="https://github.com/TheYeldo/wolf-of-wall-street-experience"
             variant="outline"
             external
           >
-            VIEW THE PROJECT ON GITHUB
+            {copy.github}
           </MagneticButton>
         </div>
       </div>

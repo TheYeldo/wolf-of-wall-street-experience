@@ -26,7 +26,7 @@ export function CinematicImage({
     return (
       <div className="image-fallback" role="img" aria-label={alt}>
         <span>W$</span>
-        <small>ARCHIVE FRAME UNAVAILABLE</small>
+        <small>{document.documentElement.lang === "ru" ? "АРХИВНЫЙ КАДР НЕДОСТУПЕН" : "ARCHIVE FRAME UNAVAILABLE"}</small>
       </div>
     );
   }

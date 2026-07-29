@@ -3,18 +3,9 @@
 import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { MobileMenu } from "@/components/navigation/MobileMenu";
+import type { Dictionary, Locale } from "@/lib/i18n";
 
-const navItems = [
-  { label: "Story", href: "#story" },
-  { label: "The Rise", href: "#rise" },
-  { label: "Stratton", href: "#stratton" },
-  { label: "Excess", href: "#excess" },
-  { label: "Characters", href: "#characters" },
-  { label: "The Fall", href: "#fall" },
-  { label: "Legacy", href: "#legacy" },
-];
-
-export function Navbar() {
+export function Navbar({ locale, copy }: { locale: Locale; copy: Dictionary["navigation"] }) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("story");
@@ -24,7 +15,7 @@ export function Navbar() {
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
 
-    const sections = navItems
+    const sections = copy.items
       .map((item) => document.querySelector<HTMLElement>(item.href))
       .filter((section): section is HTMLElement => Boolean(section));
     const observer = new IntersectionObserver(
@@ -42,7 +33,7 @@ export function Navbar() {
       window.removeEventListener("scroll", onScroll);
       observer.disconnect();
     };
-  }, []);
+  }, [copy.items]);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -58,12 +49,12 @@ export function Navbar() {
 
   return (
     <>
-      <nav className={`navbar${scrolled ? " navbar--scrolled" : ""}`} aria-label="Primary navigation">
-        <a href="#top" className="navbar__logo" aria-label="The Wolf of Wall Street experience, return to top">
+      <nav className={`navbar${scrolled ? " navbar--scrolled" : ""}`} aria-label={copy.ariaLabel}>
+        <a href="#top" className="navbar__logo" aria-label={copy.logoLabel}>
           W<span>$</span>
         </a>
         <div className="navbar__links">
-          {navItems.map((item) => (
+          {copy.items.map((item) => (
             <a
               href={item.href}
               key={item.href}
@@ -73,24 +64,34 @@ export function Navbar() {
             </a>
           ))}
         </div>
-        <div className="navbar__status" role="status" aria-label="Decorative market status open">
-          <i aria-hidden="true" /> MARKET OPEN
+        <div className="navbar__actions">
+          <div className="navbar__status" role="status" aria-label={copy.statusAriaLabel}>
+            <i aria-hidden="true" /> {copy.status}
+          </div>
+          <div className="language-switcher" aria-label={copy.languageLabel}>
+            <a href={`/en#${activeSection}`} lang="en" aria-current={locale === "en" ? "page" : undefined}>EN</a>
+            <span aria-hidden="true">/</span>
+            <a href={`/ru#${activeSection}`} lang="ru" aria-current={locale === "ru" ? "page" : undefined}>RU</a>
+          </div>
+          <button
+            className="navbar__menu-button"
+            type="button"
+            onClick={() => setMenuOpen((open) => !open)}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-navigation"
+            aria-label={menuOpen ? copy.closeMenu : copy.openMenu}
+          >
+            {menuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+          </button>
         </div>
-        <button
-          className="navbar__menu-button"
-          type="button"
-          onClick={() => setMenuOpen((open) => !open)}
-          aria-expanded={menuOpen}
-          aria-controls="mobile-navigation"
-          aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
-        >
-          {menuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
-        </button>
       </nav>
       <MobileMenu
         open={menuOpen}
-        items={navItems}
+        items={copy.items}
         activeSection={activeSection}
+        eyebrow={copy.mobileEyebrow}
+        marketStatus={copy.marketStatus}
+        openLabel={copy.open}
         onSelect={() => setMenuOpen(false)}
       />
     </>
